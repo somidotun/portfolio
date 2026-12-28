@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Nav from "./(navbar)/nav";
-import Footer from "./footer/footer";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import ScrollProgress from "@/components/layout/ScrollProgress";
+import ScrollToTop from "@/components/layout/ScrollToTop";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,8 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "somidotun portfolio",
-  description: "this is the protfolio of somidotun",
+  title: "Oluwasomidotun Ayo-oluwole | Frontend & Fullstack Developer",
+  description:
+    "Portfolio of Oluwasomidotun John Ayo-oluwole — Frontend & Fullstack Developer specializing in React, Next.js, TypeScript, and modern web experiences.",
 };
 
 export default function RootLayout({
@@ -27,16 +30,13 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-slate-800`}
       >
-        {/* navbar */}
-
-        <Nav />
-        {/* body */}
-        {children}
-
-        {/* footer */}
+        <ScrollProgress />
+        <Navbar />
+        <main>{children}</main>
         <Footer />
+        <ScrollToTop />
       </body>
     </html>
   );
